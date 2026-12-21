@@ -92,19 +92,9 @@ function parseTime(asn1, prefix) {
     return s;
 }
 
-function addField(obj, key, value) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        if (Array.isArray(obj[key]))
-            obj[key].push(value);
-        else
-            obj[key] = [obj[key], value];
-    } else
-        obj[key] = value;
-}
-
 function parseName(asn1, prefix) {
     expectType(asn1, 'SEQUENCE', prefix);
-    const name = {};
+    const fields = {};
     for (let i = 0; i < asn1.sub.length; ++i) {
         const rdn = asn1.sub[i],
             rdnPrefix = prefix + '[' + i + ']';
@@ -119,9 +109,14 @@ function parseName(asn1, prefix) {
                 value = atv.sub[1].content();
             if (value === null)
                 throw new Error(atvPrefix + '.value has an unsupported type.');
-            addField(name, oid.name, value);
+            if (!Object.prototype.hasOwnProperty.call(fields, oid.name))
+                fields[oid.name] = [];
+            fields[oid.name].push(value);
         }
     }
+    const name = {};
+    for (const key in fields)
+        name[key] = (fields[key].length == 1) ? fields[key][0] : fields[key];
     return name;
 }
 

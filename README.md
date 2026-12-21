@@ -5,6 +5,8 @@ X.509 certificate information extraction functions.
 Does support DER, PEM and bare Base64 input.
 Returns a JSON-friendly object with validity dates, subject, issuer,
 signature algorithm and subjectAltName values.
+Fields that appear multiple times in subject or issuer are returned as arrays;
+unknown attribute types use their dotted OID as the field name.
 
 NodeJS usage
 ------------

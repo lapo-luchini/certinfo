@@ -29,6 +29,62 @@ const
                 'www.asn1js.eu',
             ],
         },
+        'custom-oid.pem': {
+            version: 3,
+            serialNumber: '2',
+            signature: {
+                oid: '1.2.840.10045.4.3.2',
+                name: 'ecdsaWithSHA256',
+            },
+            issuer: {
+                countryName: 'IT',
+                organizationName: 'Example',
+                '1.3.6.1.4.1.32473.1': 'custom value',
+                commonName: 'custom-oid.example',
+            },
+            validity: {
+                notBefore: '2026-12-21T13:16:31Z',
+                notAfter: '2036-12-18T13:16:31Z',
+            },
+            subject: {
+                countryName: 'IT',
+                organizationName: 'Example',
+                '1.3.6.1.4.1.32473.1': 'custom value',
+                commonName: 'custom-oid.example',
+            },
+            subjectAltName: [],
+        },
+        'duplicate-field.pem': {
+            version: 3,
+            serialNumber: '1',
+            signature: {
+                oid: '1.2.840.10045.4.3.2',
+                name: 'ecdsaWithSHA256',
+            },
+            issuer: {
+                countryName: 'IT',
+                organizationName: 'Lapo Luchini',
+                organizationalUnitName: [
+                    'One',
+                    'Two',
+                ],
+                commonName: 'duplicate.example',
+            },
+            validity: {
+                notBefore: '2026-12-21T13:11:54Z',
+                notAfter: '2036-12-18T13:11:54Z',
+            },
+            subject: {
+                countryName: 'IT',
+                organizationName: 'Lapo Luchini',
+                organizationalUnitName: [
+                    'One',
+                    'Two',
+                ],
+                commonName: 'duplicate.example',
+            },
+            subjectAltName: [],
+        },
         'google-we2.pem': {
             version: 3,
             serialNumber: '170058220837755766831192027518741805976',
