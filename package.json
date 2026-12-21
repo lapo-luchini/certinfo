@@ -1,0 +1,35 @@
+{
+  "name": "@lapo/certinfo",
+  "version": "1.0.0",
+  "description": "X.509 information extraction.",
+  "main": "certinfo.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lapo-luchini/extractCMS.git"
+  },
+  "keywords": [ "x509", "certificate", "der", "pem" ],
+  "author": "Lapo Luchini <lapo@lapo.it>",
+  "license": "ISC",
+  "bugs": { "url": "https://github.com/lapo-luchini/certinfo/issues" },
+  "homepage": "https://github.com/lapo-luchini/certinfo/",
+  "dependencies": {
+    "@lapo/asn1js": "^1.0.0"
+  },
+  "files": [ "certinfo.js" ],
+  "scripts" : {
+    "lint" : "npx eslint certinfo.js test.js",
+    "test" : "node test"
+  },
+  "eslintConfig": {
+    "env": {
+      "es6": true,
+      "node": true
+    },
+    "extends": [ "eslint:recommended" ],
+    "rules": {
+      "indent": [ "error", 4, { "outerIIFEBody": 0 } ],
+      "linebreak-style": [ "error", "unix" ],
+      "semi": [ "warn", "always" ]
+    }
+  }
+}
