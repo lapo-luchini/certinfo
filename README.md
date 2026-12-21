@@ -8,7 +8,8 @@ signature algorithm and subjectAltName values.
 Subject and issuer are ordered arrays of fields, each with `oid`, `name`
 (when known) and `value`; unknown attribute types have no `name` and are
 identified by their dotted OID. `subjectName` and `issuerName` contain the
-complete distinguished names in the same format used by OpenSSL.
+complete distinguished names in the same format used by OpenSSL, with ` + `
+separating values inside a multi-valued RDN.
 
 NodeJS usage
 ------------

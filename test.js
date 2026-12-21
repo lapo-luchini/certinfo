@@ -271,6 +271,75 @@ const
             subjectName: 'C=US, O=Let\'s Encrypt, CN=YE1',
             subjectAltName: [],
         },
+        'multi-valued-rdn.pem': {
+            version: 3,
+            serialNumber: '3',
+            signature: {
+                oid: '1.2.840.10045.4.3.2',
+                name: 'ecdsaWithSHA256',
+            },
+            issuer: [
+                {
+                    oid: '2.5.4.6',
+                    name: 'countryName',
+                    value: 'IT',
+                },
+                {
+                    oid: '2.5.4.10',
+                    name: 'organizationName',
+                    value: 'Example',
+                },
+                {
+                    oid: '2.5.4.11',
+                    name: 'organizationalUnitName',
+                    value: 'One',
+                },
+                {
+                    oid: '2.5.4.11',
+                    name: 'organizationalUnitName',
+                    value: 'Two',
+                },
+                {
+                    oid: '2.5.4.3',
+                    name: 'commonName',
+                    value: 'multi-valued.example',
+                },
+            ],
+            issuerName: 'C=IT, O=Example, OU=One + OU=Two, CN=multi-valued.example',
+            validity: {
+                notBefore: '2026-12-21T13:34:27Z',
+                notAfter: '2036-12-18T13:34:27Z',
+            },
+            subject: [
+                {
+                    oid: '2.5.4.6',
+                    name: 'countryName',
+                    value: 'IT',
+                },
+                {
+                    oid: '2.5.4.10',
+                    name: 'organizationName',
+                    value: 'Example',
+                },
+                {
+                    oid: '2.5.4.11',
+                    name: 'organizationalUnitName',
+                    value: 'One',
+                },
+                {
+                    oid: '2.5.4.11',
+                    name: 'organizationalUnitName',
+                    value: 'Two',
+                },
+                {
+                    oid: '2.5.4.3',
+                    name: 'commonName',
+                    value: 'multi-valued.example',
+                },
+            ],
+            subjectName: 'C=IT, O=Example, OU=One + OU=Two, CN=multi-valued.example',
+            subjectAltName: [],
+        },
     },
     formats = {
         buffer: pem => Buffer.from(pem),
