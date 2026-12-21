@@ -5,7 +5,7 @@
   "main": "certinfo.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lapo-luchini/extractCMS.git"
+    "url": "git+https://github.com/lapo-luchini/certinfo.git"
   },
   "keywords": [ "x509", "certificate", "der", "pem" ],
   "author": "Lapo Luchini <lapo@lapo.it>",
@@ -13,7 +13,7 @@
   "bugs": { "url": "https://github.com/lapo-luchini/certinfo/issues" },
   "homepage": "https://github.com/lapo-luchini/certinfo/",
   "dependencies": {
-    "@lapo/asn1js": "^1.0.0"
+    "@lapo/asn1js": "^2.1.3"
   },
   "files": [ "certinfo.js" ],
   "scripts" : {
