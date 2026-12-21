@@ -5,8 +5,10 @@ X.509 certificate information extraction functions.
 Does support DER, PEM and bare Base64 input.
 Returns a JSON-friendly object with validity dates, subject, issuer,
 signature algorithm and subjectAltName values.
-Fields that appear multiple times in subject or issuer are returned as arrays;
-unknown attribute types use their dotted OID as the field name.
+Subject and issuer are ordered arrays of fields, each with `oid`, `name`
+(when known) and `value`; unknown attribute types have no `name` and are
+identified by their dotted OID. `subjectName` and `issuerName` contain the
+complete distinguished names in the same format used by OpenSSL.
 
 NodeJS usage
 ------------
@@ -29,18 +31,36 @@ Output example:
         "oid": "1.2.840.10045.4.3.3",
         "name": "ecdsaWithSHA384"
       },
-      "issuer": {
-        "countryName": "US",
-        "organizationName": "Let's Encrypt",
-        "commonName": "YE1"
-      },
+      "issuer": [
+        {
+          "oid": "2.5.4.6",
+          "name": "countryName",
+          "value": "US"
+        },
+        {
+          "oid": "2.5.4.10",
+          "name": "organizationName",
+          "value": "Let's Encrypt"
+        },
+        {
+          "oid": "2.5.4.3",
+          "name": "commonName",
+          "value": "YE1"
+        }
+      ],
+      "issuerName": "C=US, O=Let's Encrypt, CN=YE1",
       "validity": {
         "notBefore": "2026-11-23T21:09:47Z",
         "notAfter": "2027-02-21T21:09:46Z"
       },
-      "subject": {
-        "commonName": "asn1js.eu"
-      },
+      "subject": [
+        {
+          "oid": "2.5.4.3",
+          "name": "commonName",
+          "value": "asn1js.eu"
+        }
+      ],
+      "subjectName": "CN=asn1js.eu",
       "subjectAltName": [
         "asn1js.eu",
         "www.asn1js.eu"

@@ -15,6 +15,28 @@
 
 const { ASN1 } = require('@lapo/asn1js');
 
+const shortNames = {
+    '2.5.4.3': 'CN',
+    '2.5.4.4': 'SN',
+    '2.5.4.5': 'serialNumber',
+    '2.5.4.6': 'C',
+    '2.5.4.7': 'L',
+    '2.5.4.8': 'ST',
+    '2.5.4.9': 'street',
+    '2.5.4.10': 'O',
+    '2.5.4.11': 'OU',
+    '2.5.4.12': 'title',
+    '2.5.4.17': 'postalCode',
+    '2.5.4.42': 'GN',
+    '2.5.4.43': 'initials',
+    '2.5.4.44': 'generationQualifier',
+    '2.5.4.46': 'dnQualifier',
+    '2.5.4.65': 'pseudonym',
+    '0.9.2342.19200300.100.1.1': 'UID',
+    '0.9.2342.19200300.100.1.25': 'DC',
+    '1.2.840.113549.1.9.1': 'emailAddress',
+};
+
 function expectType(asn1, type, prefix) {
     if (!asn1 || asn1.typeName() != type)
         throw new Error(prefix + ' is not a DER ' + type + '.');
@@ -66,8 +88,6 @@ function parseOID(asn1, prefix) {
     const result = { oid: lines[0] };
     if (lines[1] && !lines[1].startsWith('('))
         result.name = lines[1];
-    else
-        result.name = lines[0];
     return result;
 }
 
@@ -92,9 +112,16 @@ function parseTime(asn1, prefix) {
     return s;
 }
 
+function escapeNameValue(value) {
+    return value.replace(/([\\,+"<>#;=])/g, '\\$1')
+        .replace(/^ /, '\\ ')
+        .replace(/ $/, '\\ ');
+}
+
 function parseName(asn1, prefix) {
     expectType(asn1, 'SEQUENCE', prefix);
-    const fields = {};
+    const fields = [],
+        complete = [];
     for (let i = 0; i < asn1.sub.length; ++i) {
         const rdn = asn1.sub[i],
             rdnPrefix = prefix + '[' + i + ']';
@@ -109,23 +136,30 @@ function parseName(asn1, prefix) {
                 value = atv.sub[1].content();
             if (value === null)
                 throw new Error(atvPrefix + '.value has an unsupported type.');
-            if (!Object.prototype.hasOwnProperty.call(fields, oid.name))
-                fields[oid.name] = [];
-            fields[oid.name].push(value);
+            const field = { oid: oid.oid };
+            if (oid.name)
+                field.name = oid.name;
+            field.value = value;
+            fields.push(field);
+            const short = shortNames[oid.oid] || oid.oid;
+            complete.push(short + '=' + escapeNameValue(value));
         }
     }
-    const name = {};
-    for (const key in fields)
-        name[key] = (fields[key].length == 1) ? fields[key][0] : fields[key];
-    return name;
+    return {
+        fields: fields,
+        complete: complete.join(', '),
+    };
 }
 
 function parseAlgorithm(asn1, prefix) {
     expectType(asn1, 'SEQUENCE', prefix);
     if (!asn1.sub || asn1.sub.length < 1)
         throw new Error(prefix + ' is missing algorithm OID.');
-    const alg = parseOID(asn1.sub[0], prefix + '.algorithm');
-    return { oid: alg.oid, name: alg.name };
+    const alg = parseOID(asn1.sub[0], prefix + '.algorithm'),
+        result = { oid: alg.oid };
+    if (alg.name)
+        result.name = alg.name;
+    return result;
 }
 
 function parseOctetContents(asn1, prefix) {
@@ -161,7 +195,7 @@ function parseGeneralName(asn1, prefix) {
         case 7: // iPAddress
             return parseIP(bytesOf(asn1));
         case 4: // directoryName
-            return parseName(asn1.sub && asn1.sub[0], prefix);
+            return parseName(asn1.sub && asn1.sub[0], prefix).complete;
         }
     }
     return asn1.content();
@@ -243,12 +277,14 @@ CertInfo.prototype.extract = function () {
         version: version,
         serialNumber: serialNumber,
         signature: signature,
-        issuer: issuer,
+        issuer: issuer.fields,
+        issuerName: issuer.complete,
         validity: {
             notBefore: notBefore,
             notAfter: notAfter,
         },
-        subject: subject,
+        subject: subject.fields,
+        subjectName: subject.complete,
         subjectAltName: extensions.subjectAltName,
     };
 };
